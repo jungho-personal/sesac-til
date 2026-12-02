@@ -14,6 +14,8 @@ const POSTS_DIR = process.env.POSTS_DIR
   : path.join(__dirname, "til-md");
 const SITE_TITLE = process.env.SITE_TITLE || "Today I Learned";
 const PORT = process.env.PORT || 3000;
+const AUTHOR_NAME = process.env.AUTHOR_NAME || "김정호 (Jungho)";
+const AUTHOR_EMAIL = process.env.AUTHOR_EMAIL || "jungho2292@gmail.com";
 const EXCLUDE = new Set(["readme.md"]);
 
 marked.setOptions({ gfm: true, breaks: false });
@@ -87,7 +89,13 @@ function layout(title, body) {
 <body>
 <header class="site"><a href="/" class="brand">${esc(SITE_TITLE)}</a></header>
 <main>${body}</main>
-<footer class="site">Read-only · posts from GitHub</footer>
+<footer class="site">
+  <div class="author">
+    <strong>${esc(AUTHOR_NAME)}</strong>
+    <a href="mailto:${esc(AUTHOR_EMAIL)}">${esc(AUTHOR_EMAIL)}</a>
+  </div>
+  <div>© ${new Date().getFullYear()} ${esc(AUTHOR_NAME)} · Read-only · posts from GitHub</div>
+</footer>
 </body>
 </html>`;
 }
@@ -220,7 +228,7 @@ function indexView(posts, page = 1) {
     .join("\n");
   return layout(
     SITE_TITLE,
-    `<section class="hero"><h1>${esc(SITE_TITLE)}</h1><p>${posts.length}개의 기록</p></section>
+    `<section class="hero"><h1>${esc(SITE_TITLE)}</h1><p>by ${esc(AUTHOR_NAME)} · ${posts.length}개의 기록</p></section>
 ${calendarView(posts)}
 <h2 class="section-title" id="list">전체 글 <span>${page} / ${totalPages}</span></h2>
 <ul class="posts">${list}</ul>

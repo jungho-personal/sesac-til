@@ -159,3 +159,9 @@ article > h1 { margin: 2px 0 24px; font-size: 30px; letter-spacing: -0.02em; }
 .pagination a:hover { border-color: var(--accent); color: var(--accent); }
 .pagination .on { background: var(--accent); border-color: var(--accent); color: var(--surface); font-weight: 700; }
 .pagination .off { opacity: .3; }
+
+/* ---------- author ---------- */
+footer.site { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 20px; }
+footer.site .author { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 4px; color: var(--text); font-size: 14px; }
+footer.site .author a { color: var(--accent); }
+footer.site .author a:hover { text-decoration: underline; text-underline-offset: 2px; }
