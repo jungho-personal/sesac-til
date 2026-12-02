@@ -1,6 +1,6 @@
 // Read-only TIL blog.
-// 이 저장소에 있는 .md 파일만 읽어서 보여줍니다. (글쓰기/수정 기능 없음)
-// 새 글은 YYMMDD_TIL.md 형식으로 추가 → GitHub push → Railway 자동 재배포.
+// til-md/ 폴더의 .md 파일만 읽어서 보여줍니다. (글쓰기/수정 기능 없음)
+// 새 글은 til-md/YYMMDD_TIL.md 형식으로 추가 → GitHub push → Railway 자동 재배포.
 
 import express from "express";
 import { marked } from "marked";
@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const POSTS_DIR = process.env.POSTS_DIR
   ? path.resolve(process.env.POSTS_DIR)
-  : __dirname;
+  : path.join(__dirname, "til-md");
 const SITE_TITLE = process.env.SITE_TITLE || "Today I Learned";
 const PORT = process.env.PORT || 3000;
 const EXCLUDE = new Set(["readme.md"]);

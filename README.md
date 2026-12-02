@@ -1,9 +1,17 @@
 # TIL Blog
 
-이 폴더의 `.md` 파일을 그대로 보여주는 읽기 전용 블로그입니다. (README.md는 글 목록에서 제외)
+`til-md/` 폴더의 `.md` 파일을 그대로 보여주는 읽기 전용 블로그입니다.
+
+## 폴더 구조
+```
+til-md/          ← TIL 글 (.md)
+public/          ← CSS
+server.js        ← 서버
+railway.json     ← Railway 배포 설정
+```
 
 ## 글 추가
-1. `YYMMDD_TIL.md` 형식으로 파일 추가 (예: `261203_TIL.md`)
+1. `til-md/` 안에 `YYMMDD_TIL.md` 형식으로 파일 추가 (예: `til-md/261203_TIL.md`)
 2. GitHub에 push → Railway가 자동 재배포
 
 - 제목: 본문에 `# 제목`이 있으면 그걸 쓰고, 없으면 파일명 날짜로 `2026.12.03 TIL`
